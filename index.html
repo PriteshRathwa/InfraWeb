@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Pritesh Rathwa — Network Engineer and System Administrator portfolio. Hands-on experience with Linux, Windows Server, networking, Azure and security monitoring.">
+  <title>Pritesh | Network Engineer & System Administrator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/boot.js" defer></script>
+  <script src="assets/js/skill-tree.js" defer></script>
+  <script src="assets/js/portfolio-terminal.js" defer></script>
+</head>
+<body>
+
+<div class="boot-screen" id="boot-screen" aria-label="Portfolio startup sequence" role="status">
+  <div class="boot-window">
+    <div class="boot-header">
+      <div>
+        <span class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="boot-prompt">prit@azure:~$</span>
+        <span class="boot-command"> systemctl start portfolio.service</span>
+      </div>
+      <button class="boot-skip" id="boot-skip" type="button">Skip <span>↗</span></button>
+    </div>
+    <div class="boot-brand">
+      <div class="boot-logo">PR<span>.</span></div>
+      <div>
+        <div class="boot-title">Starting portfolio.service</div>
+        <div class="boot-subtitle">Network Engineer • System Administrator</div>
+      </div>
+    </div>
+    <div class="boot-log" aria-live="polite">
+      <div class="boot-line"><span>[ OK ]</span> Powering up portfolio kernel</div>
+      <div class="boot-line"><span>[ OK ]</span> Checking system dependencies</div>
+      <div class="boot-line"><span>[ OK ]</span> Initializing network</div>
+      <div class="boot-line"><span>[ OK ]</span> Connecting to Azure infrastructure</div>
+      <div class="boot-line"><span>[ OK ]</span> Loading profile</div>
+      <div class="boot-line"><span>[ OK ]</span> Loading technical stack</div>
+      <div class="boot-line"><span>[ OK ]</span> Mounting projects</div>
+      <div class="boot-line"><span>[ OK ]</span> Indexing infrastructure labs</div>
+      <div class="boot-line"><span>[ OK ]</span> Establishing HTTPS</div>
+      <div class="boot-line"><span>[ OK ]</span> Starting interactive session</div>
+    </div>
+    <div class="boot-progress" aria-hidden="true"><span id="boot-progress-bar"></span></div>
+    <div class="boot-footer">
+      <span id="boot-status">Running startup checks...</span>
+      <span class="boot-cursor" aria-hidden="true">_</span>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="#">P<span>R</span>.</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+      <a href="subnet-arena.html">Game arena</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">NETWORKING • SYSTEM ADMINISTRATION • CLOUD</div>
+      <h1>Hi, I'm <span>Pritesh.</span></h1>
+      <h2>Network Engineer / System Administrator</h2>
+      <p>
+        Computer Engineering graduate with hands-on experience in Linux, Windows
+        Server, Active Directory, networking, cloud infrastructure and security
+        monitoring. I learn by building, configuring and troubleshooting real infrastructure.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/Priteshrathwa" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/pritesh-rathwa" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="terminal" id="portfolio-terminal">
+      <div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="terminal-output" id="terminal-output" aria-live="polite">
+        <div><span class="prompt">prit@azure</span>:~$ whoami</div>
+        <div class="cyan">prit_esh</div>
+        <div><span class="prompt">prit@azure</span>:~$ cat focus.txt</div>
+        <div class="purple">Linux</div>
+        <div class="purple">Networking</div>
+        <div class="purple">Cloud / Azure</div>
+        <div class="purple">Cybersecurity</div>
+        <div><span class="prompt">prit@azure</span>:~$ systemctl status ambition</div>
+        <div class="terminal-status">● active (running)</div>
+        <div class="terminal-note">Type <span class="cyan">help</span> to see available commands.</div>
+      </div>
+      <form class="terminal-form" id="terminal-form">
+        <label class="sr-only" for="terminal-input">Terminal command</label>
+        <span class="prompt" aria-hidden="true">prit@azure:~$</span>
+        <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type help">
+      </form>
+    </div>
+    </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 class="section-title">About me</h2><p class="section-sub">Infrastructure-first, hands-on learning.</p></div>
+      <div class="section-kicker">01 / PROFILE</div>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-card">
+        <p>
+          I'm focused on building a career in network engineering and system administration.
+          My hands-on work spans Linux and Windows Server environments, Active Directory,
+          networking, infrastructure monitoring and security tooling. I also work with
+          Microsoft Azure to build and manage cloud-hosted services.
+          <br><br>
+          This portfolio is itself hosted on an AlmaLinux VM in Microsoft Azure, running
+          behind Nginx with HTTPS and automated certificate renewal.
+        </p>
+      </div>
+
+      <div class="focus-card">
+        <div class="focus-title">Current focus</div>
+        <div class="focus-list">
+          <div class="focus-item"><span class="focus-icon">01</span>Network engineering</div>
+          <div class="focus-item"><span class="focus-icon">02</span>Linux administration</div>
+          <div class="focus-item"><span class="focus-icon">03</span>Windows / Active Directory</div>
+          <div class="focus-item"><span class="focus-icon">04</span>CCNA preparation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 class="section-title">Technical stack</h2><p class="section-sub">The infrastructure layer I enjoy working with.</p></div>
+      <div class="section-kicker">02 / TOOLBOX</div>
+    </div>
+
+    <div class="skill-grid">
+      <div class="card skill-card">
+        <div class="skill-icon">NET</div>
+        <h3>Networking</h3>
+        <p>Routing, switching, addressing and network troubleshooting.</p>
+        <div class="tags"><span class="tag">TCP/IP</span><span class="tag">VLSM</span><span class="tag">VLAN</span><span class="tag">802.1Q</span><span class="tag">DNS</span><span class="tag">DHCP</span></div>
+      </div>
+
+      <div class="card skill-card">
+        <div class="skill-icon">SYS</div>
+        <h3>Systems</h3>
+        <p>Linux and Windows infrastructure administration.</p>
+        <div class="tags"><span class="tag">Linux</span><span class="tag">Windows Server</span><span class="tag">AD</span><span class="tag">FSRM</span><span class="tag">WDS</span></div>
+      </div>
+
+      <div class="card skill-card">
+        <div class="skill-icon">SEC</div>
+        <h3>Security</h3>
+        <p>Monitoring, log analysis and network investigation.</p>
+        <div class="tags"><span class="tag">Splunk</span><span class="tag">Wazuh</span><span class="tag">Wireshark</span><span class="tag">Nmap</span></div>
+      </div>
+
+      <div class="card skill-card">
+        <div class="skill-icon">OPS</div>
+        <h3>Cloud & Automation</h3>
+        <p>Cloud services, web infrastructure and scripting.</p>
+        <div class="tags"><span class="tag">Azure</span><span class="tag">Nginx</span><span class="tag">Bash</span><span class="tag">PowerShell</span><span class="tag">Python</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skill-tree" class="skill-tree-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Skill tree</h2>
+        <p class="section-sub">Explore the systems, tools and infrastructure paths I am building.</p>
+      </div>
+      <div class="section-kicker">03 / CAPABILITIES</div>
+    </div>
+
+    <div class="skill-tree-toolbar">
+      <p><span class="tree-live-dot"></span>Select a category or skill to inspect the path.</p>
+      <button class="tree-reset" id="skill-tree-reset" type="button">Reset tree <span>↺</span></button>
+    </div>
+
+    <div class="skill-tree-layout">
+      <div class="skill-tree-stage" id="skill-tree-stage">
+        <svg class="skill-tree-lines" id="skill-tree-lines" aria-hidden="true"></svg>
+        <div class="skill-tree-core" id="skill-tree-core">
+          <span class="core-orbit"></span>
+          <span class="core-kicker">ROOT ACCESS</span>
+          <strong>Pritesh's<br>Skills</strong>
+          <span class="core-hint">click to reset</span>
+        </div>
+      </div>
+
+      <aside class="skill-tree-panel" id="skill-tree-panel" aria-live="polite">
+        <div class="tree-panel-empty">
+          <span class="panel-terminal">./inspect --skill</span>
+          <h3>Choose a node</h3>
+          <p>Click a category to highlight its branch, or select a skill for its current status and practical context.</p>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 class="section-title">Featured projects</h2><p class="section-sub">Things I've actually built, configured and troubleshot.</p></div>
+      <div class="section-kicker">04 / LABS</div>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="card project">
+        <div class="project-visual">
+          <div class="flow">
+            <span class="node">Internet</span><span class="arrow">→</span>
+            <span class="node hot">Azure NSG</span><span class="arrow">→</span>
+            <span class="node">firewalld</span><span class="arrow">→</span>
+            <span class="node hot">Nginx</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="num">01 / CLOUD & LINUX</div>
+          <h3>Azure Linux Web Server</h3>
+          <p>Production-style deployment used to host this portfolio.</p>
+          <ul class="project-points">
+            <li>AlmaLinux VM + Nginx</li>
+            <li>NSG, firewalld and SSH hardening</li>
+            <li>HTTPS + automated Certbot renewal</li>
+          </ul>
+          <div class="tags"><span class="tag">Azure</span><span class="tag">AlmaLinux</span><span class="tag">Nginx</span><span class="tag">TLS</span></div>
+        </div>
+      </article>
+
+      <article class="card project">
+        <div class="project-visual">
+          <div class="server-stack">
+            <div class="server"><div class="server-label">DC / AD</div></div>
+            <div class="server"><div class="server-label">DHCP</div></div>
+            <div class="server"><div class="server-label">WDS</div></div>
+            <div class="switch"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="num">02 / WINDOWS INFRASTRUCTURE</div>
+          <h3>Windows Server & Active Directory Lab</h3>
+          <p>Enterprise-style Windows infrastructure built in a virtual lab.</p>
+          <ul class="project-points">
+            <li>AD users, groups and permissions</li>
+            <li>DHCP, FSRM and WDS</li>
+            <li>Backup and troubleshooting scenarios</li>
+          </ul>
+          <div class="tags"><span class="tag">Windows Server</span><span class="tag">AD</span><span class="tag">DHCP</span><span class="tag">WDS</span></div>
+        </div>
+      </article>
+
+      <article class="card project">
+        <div class="project-visual">
+          <div class="flow">
+            <span class="node">PC1</span><span class="arrow">→</span>
+            <span class="node hot">SW1</span><span class="arrow">→</span>
+            <span class="node hot">R1</span><span class="arrow">→</span>
+            <span class="node">R2</span><span class="arrow">→</span>
+            <span class="node">LAN</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="num">03 / NETWORKING</div>
+          <h3>Cisco Networking Labs</h3>
+          <p>CCNA-focused topologies built and troubleshot in Packet Tracer.</p>
+          <ul class="project-points">
+            <li>Static routing and IPv4 subnetting</li>
+            <li>VLSM and address planning</li>
+            <li>VLANs and 802.1Q trunks</li>
+          </ul>
+          <div class="tags"><span class="tag">Cisco</span><span class="tag">CCNA</span><span class="tag">VLAN</span><span class="tag">VLSM</span></div>
+        </div>
+      </article>
+
+      <article class="card project">
+        <div class="project-visual">
+          <div class="flow">
+            <span class="node hot">Endpoints</span><span class="arrow">→</span>
+            <span class="node">Logs</span><span class="arrow">→</span>
+            <span class="node hot">Wazuh</span><span class="arrow">→</span>
+            <span class="node">Splunk</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="num">04 / SECURITY MONITORING</div>
+          <h3>SOC & Monitoring Lab</h3>
+          <p>Security monitoring and investigation exercises across lab systems.</p>
+          <ul class="project-points">
+            <li>Authentication and system event monitoring</li>
+            <li>Log analysis with Splunk and Wazuh</li>
+            <li>Traffic investigation with Wireshark and Nmap</li>
+          </ul>
+          <div class="tags"><span class="tag">Splunk</span><span class="tag">Wazuh</span><span class="tag">Wireshark</span></div>
+        </div>
+      </article>
+
+      <article class="card project">
+        <div class="project-visual">
+          <div class="flow">
+            <span class="node">Recon</span><span class="arrow">→</span>
+            <span class="node hot">Python</span><span class="arrow">→</span>
+            <span class="node">Scanner</span><span class="arrow">→</span>
+            <span class="node hot">Findings</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="num">05 / SECURITY AUTOMATION</div>
+          <h3>CyberAuditX</h3>
+          <p>Python-based security assessment project for automating common testing workflows.</p>
+          <ul class="project-points">
+            <li>Modular reconnaissance workflow</li>
+            <li>Automated vulnerability scanning</li>
+            <li>Parsed and structured security findings</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Nmap</span><span class="tag">Nikto</span><span class="tag">OWASP</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section id="education">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 class="section-title">Education & learning</h2><p class="section-sub">Foundation plus continuous hands-on practice.</p></div>
+      <div class="section-kicker">05 / LEARNING</div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="card edu">
+        <div class="edu-top"><h3>B.E. Computer Engineering</h3><span class="edu-year">2022 — 2026</span></div>
+        <p>GEC Gandhinagar</p>
+        <div class="tags"><span class="tag">Computer Networks</span><span class="tag">Operating Systems</span><span class="tag">Network Security</span><span class="tag">DBMS</span></div>
+      </div>
+
+      <div class="card edu">
+        <div class="edu-top"><h3>Networking & Cybersecurity</h3><span class="edu-year">ONGOING</span></div>
+        <p>Cisco Networking Academy coursework and CCNA preparation.</p>
+        <div class="tags"><span class="tag">Networking Basics</span><span class="tag">Network Devices</span><span class="tag">Cybersecurity</span><span class="tag">CCNA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="section-title">Let's connect</h2>
+    <p>I'm looking for entry-level opportunities in network engineering, system administration and IT infrastructure.</p>
+    <div class="buttons contact-actions">
+      <a class="btn primary" href="mailto:rathwapritesh0@gmail.com">Email Me</a>
+      <a class="btn" href="https://github.com/Priteshrathwa" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/pritesh-rathwa" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 Pritesh Rathwa</span>
+    <span>Built & hosted on Azure + AlmaLinux</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Pritesh's Game Arena — interactive networking and systems administration challenges.">
+  <title>Game Arena | Pritesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/subnet-arena.js" defer></script>
+  <script src="assets/js/broken-server.js" defer></script>
+  <script src="assets/js/portfolio-terminal.js" defer></script>
+  <script src="assets/js/packet-journey.js" defer></script>
+  <script src="assets/js/infrastructure-map.js" defer></script>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <a class="logo" href="index.html">P<span>R</span>.</a>
+    <div class="links">
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="subnet-arena.html" aria-current="page">Game arena</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section id="subnet-arena" class="subnet-section subnet-page-section">
+  <div class="container">
+    <div class="subnet-page-intro">
+      <a class="subnet-back-link" href="index.html">← Back to portfolio</a>
+      <nav class="game-menu" aria-label="Game menu">
+        <a href="#subnet-arena" aria-current="page">Subnetting arena</a>
+        <a href="#broken-server">Broken server challenge</a>
+        <a href="#packet-journey">TCP/IP packet journey</a>
+        <a href="#infrastructure-map">Infrastructure map</a>
+      </nav>
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Subnetting speed arena</h1>
+          <p class="section-sub">Calculate fast. Understand why. Beat your best time.</p>
+        </div>
+        <div class="section-kicker">NETWORK LAB / GAME MODE</div>
+      </div>
+    </div>
+
+    <div class="subnet-arena">
+      <div class="subnet-arena-header">
+        <div>
+          <span class="subnet-kicker"><span class="subnet-live-dot"></span> IPV4 CALCULATOR // READY</span>
+          <h3>Can you subnet under pressure?</h3>
+        </div>
+        <div class="subnet-scoreboard">
+          <span>BEST <strong id="subnet-best">--</strong></span>
+          <span>SCORE <strong id="subnet-score">0</strong></span>
+        </div>
+      </div>
+
+      <div class="subnet-arena-grid">
+        <div class="subnet-controls">
+          <label for="subnet-input">CIDR block</label>
+          <div class="subnet-input-row">
+            <input id="subnet-input" type="text" inputmode="decimal" value="192.168.10.0/24" placeholder="192.168.10.0/24" autocomplete="off">
+            <button class="subnet-action subnet-calculate" id="subnet-calculate" type="button">Calculate</button>
+          </div>
+          <p class="subnet-hint">Try any IPv4 CIDR, including <code>/31</code> and <code>/32</code>.</p>
+          <div class="subnet-challenge-card">
+            <div class="subnet-challenge-top">
+              <span class="subnet-kicker">TIMED CHALLENGE</span>
+              <span class="subnet-timer" id="subnet-timer">00:00.0</span>
+            </div>
+            <p id="subnet-challenge-prompt">Start a challenge to race against the clock.</p>
+            <div class="subnet-answer-grid">
+              <label>Network <input id="subnet-answer-network" type="text" placeholder="Network address"></label>
+              <label>Broadcast <input id="subnet-answer-broadcast" type="text" placeholder="Broadcast address"></label>
+            </div>
+            <div class="subnet-challenge-actions">
+              <button class="subnet-action subnet-start" id="subnet-start" type="button">Start challenge</button>
+              <button class="subnet-action subnet-submit" id="subnet-submit" type="button" disabled>Submit answer</button>
+            </div>
+            <p class="subnet-feedback" id="subnet-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="subnet-results" aria-live="polite">
+          <div class="subnet-result-heading">
+            <span class="subnet-kicker">LIVE BREAKDOWN</span>
+            <span class="subnet-result-cidr" id="subnet-result-cidr">192.168.10.0/24</span>
+          </div>
+          <div class="subnet-stats">
+            <div><span>NETWORK</span><strong id="subnet-network">--</strong></div>
+            <div><span>BROADCAST</span><strong id="subnet-broadcast">--</strong></div>
+            <div><span>USABLE HOSTS</span><strong id="subnet-hosts">--</strong></div>
+            <div><span>ADDRESS COUNT</span><strong id="subnet-total">--</strong></div>
+          </div>
+          <div class="subnet-binary">
+            <div class="subnet-binary-header"><span>32-BIT ADDRESS MAP</span><span id="subnet-mask-label">MASK --</span></div>
+            <div class="subnet-binary-row" id="subnet-binary-row"></div>
+            <div class="subnet-bit-labels"><span>NETWORK BITS</span><span>HOST BITS</span></div>
+          </div>
+          <p class="subnet-explanation" id="subnet-explanation">Enter a CIDR block to see the network math.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="broken-server" class="server-challenge-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">The broken server challenge</h2>
+        <p class="section-sub">Read the clues. Run the right checks. Restore the service.</p>
+      </div>
+      <div class="section-kicker">SERVER ROOM / INCIDENT MODE</div>
+    </div>
+
+    <div class="server-challenge">
+      <div class="server-challenge-header">
+        <div>
+          <span class="subnet-kicker"><span class="server-alert-dot"></span> INCIDENT SIMULATOR // DEGRADED</span>
+          <h3 id="server-scenario-title">Loading incident...</h3>
+        </div>
+        <div class="server-scoreboard">
+          <span>DIAGNOSIS <strong id="server-score">0</strong></span>
+          <span>CASE <strong id="server-case">1/3</strong></span>
+        </div>
+      </div>
+
+      <div class="server-challenge-grid">
+        <div class="server-incident-panel">
+          <span class="subnet-kicker">INCIDENT CLUES</span>
+          <ul class="server-clues" id="server-clues"></ul>
+          <div class="server-objective">
+            <strong>OBJECTIVE</strong>
+            Choose the checks that prove the root cause, select your diagnosis, then apply the fix.
+          </div>
+        </div>
+
+        <div class="server-terminal-panel">
+          <div class="server-terminal-bar">
+            <span><i></i><i></i><i></i></span>
+            <span>root@server:~# diagnostic console</span>
+          </div>
+          <div class="server-command-list" id="server-commands"></div>
+          <pre class="server-output" id="server-output" aria-live="polite">Select a diagnostic command to inspect its output.</pre>
+        </div>
+
+        <div class="server-diagnosis-panel">
+          <div class="server-diagnosis-heading">
+            <span class="subnet-kicker">ROOT CAUSE ANALYSIS</span>
+            <span class="server-progress" id="server-progress">0/2 checks</span>
+          </div>
+          <div class="server-diagnoses" id="server-diagnoses"></div>
+          <div class="server-challenge-actions">
+            <button class="subnet-action subnet-submit" id="server-submit" type="button" disabled>Submit diagnosis</button>
+            <button class="subnet-action" id="server-next" type="button" hidden>Next incident</button>
+          </div>
+          <p class="subnet-feedback" id="server-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packet-journey" class="packet-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">TCP/IP packet journey</h2>
+        <p class="section-sub">Send a request and watch every layer make the trip.</p>
+      </div>
+      <div class="section-kicker">NETWORK LAB / PACKET TRACE</div>
+    </div>
+
+    <div class="packet-lab">
+      <div class="packet-lab-header">
+        <div>
+          <span class="subnet-kicker"><span class="subnet-live-dot"></span> PACKET TRACE // STANDBY</span>
+          <h3>From URL to response</h3>
+        </div>
+        <div class="packet-controls">
+          <label for="packet-host">Destination</label>
+          <input id="packet-host" value="app.example.net" type="text" autocomplete="off">
+          <button class="subnet-action" id="packet-send" type="button">Send packet</button>
+        </div>
+      </div>
+
+      <div class="packet-route" id="packet-route" aria-label="Packet journey stages"></div>
+      <div class="packet-visual">
+        <div class="packet-device packet-client"><span>CLIENT</span><strong>10.0.0.24</strong></div>
+        <div class="packet-wire"><span class="packet-beam" id="packet-beam"></span></div>
+        <div class="packet-device packet-server"><span>SERVER</span><strong>20.42.18.7</strong></div>
+      </div>
+      <div class="packet-detail" id="packet-detail" aria-live="polite">
+        <div class="packet-detail-empty">Select a stage or send a packet to inspect the trace.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infrastructure-map" class="infrastructure-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Interactive infrastructure map</h2>
+        <p class="section-sub">Trace a request from the public internet to the service on the VM.</p>
+      </div>
+      <div class="section-kicker">AZURE LAB / ARCHITECTURE TRACE</div>
+    </div>
+
+    <div class="infrastructure-lab">
+      <div class="infrastructure-header">
+        <div>
+          <span class="subnet-kicker"><span class="subnet-live-dot"></span> REQUEST PATH // ONLINE</span>
+          <h3>How the lab protects the web server</h3>
+        </div>
+        <label class="infra-toggle">
+          <input id="https-redirect-toggle" type="checkbox">
+          <span class="infra-toggle-track" aria-hidden="true"></span>
+          <span>Show HTTP → HTTPS redirect</span>
+        </label>
+      </div>
+
+      <div class="infra-map" aria-label="Interactive infrastructure architecture">
+        <div class="infra-flow-label infra-flow-internet">PUBLIC TRAFFIC</div>
+        <div class="infra-flow-line infra-flow-line-one" aria-hidden="true"></div>
+        <div class="infra-flow-line infra-flow-line-two" aria-hidden="true"></div>
+        <div class="infra-flow-line infra-flow-line-three" aria-hidden="true"></div>
+        <div class="infra-flow-line infra-flow-line-four" aria-hidden="true"></div>
+        <div class="infra-flow-line infra-flow-line-five" aria-hidden="true"></div>
+
+        <button class="infra-node infra-internet" type="button" data-infra-node="internet">
+          <span class="infra-node-icon">◎</span><strong>Internet</strong><small>client request</small>
+        </button>
+        <button class="infra-node infra-nsg" type="button" data-infra-node="nsg">
+          <span class="infra-node-icon">◈</span><strong>Azure NSG</strong><small>edge filter</small>
+        </button>
+        <button class="infra-node infra-vm" type="button" data-infra-node="vm">
+          <span class="infra-node-icon">▣</span><strong>Azure VM</strong><small>AlmaLinux host</small>
+        </button>
+        <button class="infra-node infra-firewalld" type="button" data-infra-node="firewalld">
+          <span class="infra-node-icon">◆</span><strong>firewalld</strong><small>host firewall</small>
+        </button>
+        <button class="infra-node infra-nginx" type="button" data-infra-node="nginx">
+          <span class="infra-node-icon">↯</span><strong>Nginx</strong><small>web server</small>
+        </button>
+        <button class="infra-node infra-ssh" type="button" data-infra-node="ssh">
+          <span class="infra-node-icon">$_</span><strong>SSH</strong><small>custom port</small>
+        </button>
+        <button class="infra-node infra-https" type="button" data-infra-node="https">
+          <span class="infra-node-icon">⌁</span><strong>HTTPS</strong><small>TLS endpoint</small>
+        </button>
+      </div>
+
+      <div class="infra-detail" id="infra-detail" aria-live="polite">
+        <div class="infra-detail-empty">Select a node to inspect its role, ports, and security boundary.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 Pritesh Rathwa</span>
+    <span>Built & hosted on Azure + AlmaLinux</span>
+  </div>
+</footer>
+
+<div class="terminal terminal-command-dock" id="portfolio-terminal">
+  <div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="terminal-output" id="terminal-output" aria-live="polite">
+    <div><span class="prompt">prit@azure</span>:~$ echo "game arena"</div>
+    <div class="cyan">Interactive command session active.</div>
+    <div class="terminal-note">Type <span class="cyan">help</span> for available commands.</div>
+  </div>
+  <form class="terminal-form" id="terminal-form">
+    <label class="sr-only" for="terminal-input">Terminal command</label>
+    <span class="prompt" aria-hidden="true">prit@azure:~$</span>
+    <input id="terminal-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type help">
+  </form>
+</div>
+</body>
+</html>
