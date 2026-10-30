@@ -3,14 +3,14 @@ name: Infraweb CI/CD
 on:
     push:
         branches:
-            -main
+            - main
 
 permissions:
     contents: read
-    id-token: write
+    packages: write
 
 jobs:
-    runs-and-push:
+    build-and-push:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout repos
