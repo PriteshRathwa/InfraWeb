@@ -1,22 +1,6 @@
-
 name: Infraweb CI/CD
 
 on:
-    push:
-        branches:
-            - main
-
-permissions:
-    contents: read
-    packages: write
-
-jobs:
-    build-and-push:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout repos
-              uses: actions/checkout@v4
-
   push:
     branches:
       - main
@@ -28,24 +12,12 @@ permissions:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-
-
     outputs:
       image: ${{ steps.meta.outputs.image }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-
-            - name: Build and push Docker image
-              uses: docker/build-push-action@v6
-              with:
-                context: .
-                push: true
-                tags: |
-                 ${{ env.IMAGE_NAME }}:latest
-                 ${{ env.IMAGE_NAME }}:${{ github.sha }}
+        uses: actions/checkout@v5
 
       - name: Set image name
         id: meta
@@ -53,14 +25,14 @@ jobs:
           echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
 
       - name: Login to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
@@ -110,10 +82,10 @@ jobs:
 
           echo "Saving current image for rollback"
           OLD_IMAGE=$(sudo docker inspect \
-            --format '{{.Config.Image}}' infraweb-test)
+            --format '{{.Config.Image}}' infraweb-test 2>/dev/null || true)
 
           echo "Replacing current container"
-          sudo docker rm -f infraweb-test
+          sudo docker rm -f infraweb-test || true
 
           if sudo docker run -d \
             --name infraweb-test \
@@ -136,12 +108,13 @@ jobs:
 
           sudo docker rm -f infraweb-test || true
 
-          sudo docker run -d \
-            --name infraweb-test \
-            --restart unless-stopped \
-            -p 127.0.0.1:8081:80 \
-            "$OLD_IMAGE"
+          if [ -n "$OLD_IMAGE" ]; then
+            sudo docker run -d \
+              --name infraweb-test \
+              --restart unless-stopped \
+              -p 127.0.0.1:8081:80 \
+              "$OLD_IMAGE"
+          fi
 
           exit 1
           REMOTE
-
