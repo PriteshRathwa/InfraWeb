@@ -114,6 +114,18 @@ jobs:
               --restart unless-stopped \
               -p 127.0.0.1:8081:80 \
               "$OLD_IMAGE"
+
+            echo "Checking rollback"
+
+            for i in $(seq 1 10); do
+              if curl -fsS http://127.0.0.1:8081/ >/dev/null; then
+                echo "Rollback successful"
+                exit 1
+              fi
+              sleep 3
+            done
+
+            echo "Rollback container failed health check"
           fi
 
           exit 1
