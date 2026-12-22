@@ -2278,6 +2278,21 @@ h3 {
   font-size: 0.84rem;
 }
 
+.project-repo-link {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 13px;
+  color: var(--accent);
+  font: 11px "JetBrains Mono", ui-monospace, monospace;
+  text-underline-offset: 3px;
+}
+
+.project-repo-link:hover,
+.project-repo-link:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
 .project .tags {
   margin-top: auto;
   padding-top: 17px;

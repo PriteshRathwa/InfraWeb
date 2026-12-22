@@ -64,7 +64,10 @@ const skillTreeData = [
     skills: [
       ["Bash Scripting", "Practiced", "Automated small Linux administration and setup tasks.", "Azure Linux Web Server"],
       ["PowerShell", "Practiced", "Used scripting concepts in Windows administration workflows.", "Windows Server & Active Directory Lab"],
-      ["Python", "Built in a lab", "Built modular security assessment and parsing workflows.", "CyberAuditX"],
+      ["Python Network Automation", "Built in a lab", "Automated network-device access, multi-device tasks, backups, configuration validation and comparisons.", "NetDevOps Learning Journey"],
+      ["Netmiko, Paramiko & NAPALM", "Built in a lab", "Practiced Python libraries for network-device connections and automation workflows.", "NetDevOps Learning Journey"],
+      ["Ansible for Networks", "Built in a lab", "Worked with inventories, network modules, templates, variables, backups and multi-router automation.", "NetDevOps Learning Journey"],
+      ["RESTCONF & NETCONF", "Built in a lab", "Explored network programmability through REST APIs and model-driven interfaces.", "NetDevOps Learning Journey"],
       ["Git & GitHub", "Practiced", "Versioned projects and maintained a public portfolio.", "Portfolio"],
       ["Troubleshooting Automation", "Currently learning", "Exploring ways to make repeatable checks faster.", "Infrastructure labs"],
     ],
@@ -75,8 +78,8 @@ const skillTreeData = [
     color: "#ffb86b",
     skills: [
       ["CCNA Preparation", "Currently learning", "Continuing structured study of networking fundamentals.", "Cisco Networking Labs"],
-      ["Network Automation", "Currently learning", "Connecting networking knowledge with practical scripting.", "Cisco Networking Labs"],
-      ["NetDevOps Fundamentals", "Currently learning", "Learning the workflows that connect networks and automation.", "Infrastructure labs"],
+      ["Network Automation", "Currently learning", "Continuing a 56-day learning track; 25 days are complete across Python automation, Ansible and network APIs.", "NetDevOps Learning Journey"],
+      ["NetDevOps Fundamentals", "Currently learning", "Combining network operations, automation and programmable interfaces through practical labs.", "NetDevOps Learning Journey"],
     ],
   },
 ];
