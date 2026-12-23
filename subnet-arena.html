@@ -236,9 +236,37 @@
         <div class="infra-flow-line infra-flow-line-three" aria-hidden="true"></div>
         <div class="infra-flow-line infra-flow-line-four" aria-hidden="true"></div>
         <div class="infra-flow-line infra-flow-line-five" aria-hidden="true"></div>
+        <div class="infra-flow-line infra-flow-line-six" aria-hidden="true"></div>
+        <svg class="infra-admin-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="infra-admin-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#8bc7a8"></path>
+            </marker>
+          </defs>
+          <path d="M 50 43 V 57"></path>
+        </svg>
+        <svg class="infra-admin-entry" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="infra-entry-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#8bc7a8"></path>
+            </marker>
+          </defs>
+          <path d="M 17 0 V -10 H 84 V -2"></path>
+        </svg>
+        <svg class="infra-ssh-vm-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="infra-ssh-vm-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="#8bc7a8"></path>
+            </marker>
+          </defs>
+          <path d="M 50 78 H 75 V 44"></path>
+        </svg>
 
         <button class="infra-node infra-internet" type="button" data-infra-node="internet">
           <span class="infra-node-icon">◎</span><strong>Internet</strong><small>client request</small>
+        </button>
+        <button class="infra-node infra-cloudflare" type="button" data-infra-node="cloudflare">
+          <span class="infra-node-icon">☁</span><strong>Cloudflare</strong><small>edge proxy &amp; DDoS protection</small>
         </button>
         <button class="infra-node infra-nsg" type="button" data-infra-node="nsg">
           <span class="infra-node-icon">◈</span><strong>Azure NSG</strong><small>edge filter</small>

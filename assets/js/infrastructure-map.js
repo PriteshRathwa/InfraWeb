@@ -1,17 +1,24 @@
 const infrastructureNodes = {
   internet: {
     title: "Public internet",
-    role: "A visitor connects to the public IP of the Azure VM.",
+    role: "A visitor starts a public web request.",
     boundary: "Untrusted zone",
     ports: [["80/tcp", "HTTP request; redirected to HTTPS"], ["443/tcp", "Encrypted web traffic"]],
-    flow: "Traffic first reaches the Azure network edge. Nothing is trusted just because it came from the internet.",
+    flow: "Public web traffic is routed through Cloudflare before it reaches the Azure origin. SSH bypasses Cloudflare only; it still passes through Azure NSG and firewalld.",
+  },
+  cloudflare: {
+    title: "Cloudflare",
+    role: "Cloudflare acts as the public edge proxy for web traffic and helps mitigate DDoS traffic before requests reach Azure.",
+    boundary: "Web edge",
+    ports: [["80/tcp", "HTTP web requests; redirect behavior depends on edge/origin configuration"], ["443/tcp", "Proxied HTTPS web requests"]],
+    flow: "Web traffic follows Internet → Cloudflare → Azure NSG. SSH is not proxied through Cloudflare; it follows the separate restricted admin route.",
   },
   nsg: {
     title: "Azure Network Security Group",
     role: "The cloud-level policy filters traffic before it reaches the virtual machine.",
     boundary: "Azure perimeter",
-    ports: [["80/tcp", "Allowed for redirect to HTTPS"], ["443/tcp", "Allowed for public web access"], ["Custom SSH/tcp", "Restricted administrative access"]],
-    flow: "The NSG is the first gate: it removes unwanted traffic before the host firewall or application sees it.",
+    ports: [["80/tcp", "Web traffic allowed for HTTP-to-HTTPS handling"], ["443/tcp", "Web traffic allowed from Cloudflare"], ["Custom SSH/tcp", "Administrative access restricted by NSG rules"]],
+    flow: "The NSG filters both proxied web traffic and the separate SSH admin path before traffic reaches the VM.",
   },
   vm: {
     title: "Azure VM",
@@ -39,14 +46,14 @@ const infrastructureNodes = {
     role: "SSH provides controlled command-line administration of the VM.",
     boundary: "Management plane",
     ports: [["Custom SSH/tcp", "Non-standard administrative port; source-restricted"]],
-    flow: "SSH is separate from the public web path and listens on a non-standard port to reduce automated scans. It is for maintenance, not for serving visitor traffic.",
+    flow: "SSH bypasses Cloudflare but still passes through the Azure NSG and firewalld on its custom, source-restricted port. It is for maintenance, not visitor traffic.",
   },
   https: {
     title: "HTTPS / TLS",
     role: "The browser receives the portfolio over an encrypted TLS connection.",
     boundary: "Encrypted service",
     ports: [["443/tcp", "Public HTTPS endpoint"], ["TLS", "Certificate protects the session"]],
-    flow: "The normal web path ends here: Internet → NSG → VM → firewalld → Nginx → HTTPS.",
+    flow: "The web path ends here: Internet → Cloudflare → NSG → VM → firewalld → Nginx → HTTPS.",
   },
 };
 
@@ -83,8 +90,12 @@ function selectInfraNode(key) {
     node.setAttribute("aria-pressed", active);
   });
   document.querySelectorAll(".infra-flow-line").forEach((line) => {
-    line.classList.toggle("is-active", key === "internet" || key === "nsg" || key === "vm" || key === "firewalld" || key === "nginx" || key === "https");
+    const webPathNodes = ["internet", "cloudflare", "nsg", "vm", "firewalld", "nginx", "https"];
+    line.classList.toggle("is-active", webPathNodes.includes(key));
   });
+  document.querySelector(".infra-admin-route").classList.toggle("is-active", key === "nsg" || key === "ssh");
+  document.querySelector(".infra-admin-entry").classList.toggle("is-active", key === "internet" || key === "nsg" || key === "ssh");
+  document.querySelector(".infra-ssh-vm-route").classList.toggle("is-active", key === "ssh" || key === "vm");
   renderInfraDetail(key);
 }
 

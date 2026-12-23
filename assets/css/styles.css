@@ -1505,10 +1505,10 @@ h1 span {
 .infra-map {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(14, minmax(0, 1fr));
   grid-template-rows: 1fr 1fr;
   gap: 28px 18px;
-  min-height: 310px;
+  min-height: 340px;
   margin-top: 32px;
   padding: 44px 20px 25px;
   background: rgba(5, 11, 19, 0.7);
@@ -1558,6 +1558,10 @@ h1 span {
   font-size: 21px;
 }
 
+.infra-cloudflare .infra-node-icon {
+  color: #ff9a45;
+}
+
 .infra-node strong {
   color: inherit;
   font-size: 11px;
@@ -1569,17 +1573,18 @@ h1 span {
 }
 
 .infra-internet { grid-column: 1 / 3; grid-row: 1; }
-.infra-nsg { grid-column: 3 / 5; grid-row: 1; }
-.infra-vm { grid-column: 5 / 7; grid-row: 1; }
-.infra-firewalld { grid-column: 7 / 9; grid-row: 1; }
-.infra-nginx { grid-column: 9 / 11; grid-row: 1; }
-.infra-https { grid-column: 11 / 13; grid-row: 1; }
-.infra-ssh { grid-column: 7 / 9; grid-row: 2; }
+.infra-cloudflare { grid-column: 3 / 5; grid-row: 1; }
+.infra-nsg { grid-column: 5 / 7; grid-row: 1; }
+.infra-vm { grid-column: 7 / 9; grid-row: 1; }
+.infra-firewalld { grid-column: 9 / 11; grid-row: 1; }
+.infra-nginx { grid-column: 11 / 13; grid-row: 1; }
+.infra-https { grid-column: 13 / 15; grid-row: 1; }
+.infra-ssh { grid-column: 5 / 7; grid-row: 2; }
 
 .infra-flow-line {
   position: absolute;
   z-index: 0;
-  top: 50%;
+  top: 31%;
   height: 2px;
   background: #29415b;
   transition: 0.25s ease;
@@ -1603,11 +1608,92 @@ h1 span {
   color: var(--accent);
 }
 
-.infra-flow-line-one { left: 16%; width: 7%; }
-.infra-flow-line-two { left: 32%; width: 7%; }
-.infra-flow-line-three { left: 48%; width: 7%; }
-.infra-flow-line-four { left: 64%; width: 7%; }
-.infra-flow-line-five { left: 80%; width: 7%; }
+.infra-flow-line-one { left: 14.2%; width: 2.6%; }
+.infra-flow-line-two { left: 28.5%; width: 2.6%; }
+.infra-flow-line-three { left: 42.8%; width: 2.6%; }
+.infra-flow-line-four { left: 57.1%; width: 2.6%; }
+.infra-flow-line-five { left: 71.4%; width: 2.6%; }
+.infra-flow-line-six { left: 85.7%; width: 2.6%; }
+
+.infra-admin-route {
+  position: absolute;
+  inset: 0;
+  grid-column: 5 / 7;
+  grid-row: 1 / 3;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.infra-admin-entry {
+  position: absolute;
+  inset: 0;
+  grid-column: 1 / 7;
+  grid-row: 1;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.infra-ssh-vm-route {
+  position: absolute;
+  inset: 0;
+  grid-column: 5 / 9;
+  grid-row: 1 / 3;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.infra-admin-route > path,
+.infra-admin-entry > path,
+.infra-ssh-vm-route > path {
+  fill: none;
+  stroke: #39544c;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.25s ease, filter 0.25s ease;
+}
+
+.infra-admin-route > path {
+  marker-end: url("#infra-admin-arrow");
+}
+
+.infra-admin-entry > path {
+  marker-end: url("#infra-entry-arrow");
+}
+
+.infra-ssh-vm-route > path {
+  marker-end: url("#infra-ssh-vm-arrow");
+}
+
+.infra-admin-route.is-active > path,
+.infra-admin-entry.is-active > path,
+.infra-ssh-vm-route.is-active > path {
+  stroke: var(--green);
+  filter: drop-shadow(0 0 5px rgba(110, 231, 183, 0.65));
+}
+
+.infra-admin-route text {
+  fill: #8bc7a8;
+  font: 700 13px "JetBrains Mono", ui-monospace, monospace;
+  paint-order: stroke;
+  stroke: #080e17;
+  stroke-width: 5px;
+  text-anchor: middle;
+}
 
 .infra-map.show-redirect::before {
   position: absolute;
@@ -2669,6 +2755,7 @@ footer {
 
   .infra-node,
   .infra-internet,
+  .infra-cloudflare,
   .infra-nsg,
   .infra-vm,
   .infra-firewalld,
@@ -2680,6 +2767,12 @@ footer {
   }
 
   .infra-flow-line {
+    display: none;
+  }
+
+  .infra-admin-route,
+  .infra-admin-entry,
+  .infra-ssh-vm-route {
     display: none;
   }
 
